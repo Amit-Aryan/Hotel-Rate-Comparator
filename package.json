@@ -1,0 +1,26 @@
+{
+  "name": "hotel-rate-comparator",
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n temporal,suppliers,worker,api,web -c magenta,yellow,cyan,green,blue \"npm run temporal\" \"npm run suppliers\" \"npm run worker\" \"npm run api\" \"npm run frontend\"",
+    "temporal": "npm run temporal -w backend",
+    "suppliers": "npm run suppliers -w backend",
+    "worker": "npm run worker -w backend",
+    "api": "npm run api -w backend",
+    "backend": "concurrently -k -n suppliers,api \"npm run suppliers\" \"npm run api\"",
+    "frontend": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "test": "npm test -w backend && npm test -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
